@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Spin: wheel, coin and dice",
+  "short_name": "Spin",
+  "description": "Can't decide? Spin the wheel, flip a coin, or roll the dice.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E9ECFF",
+  "theme_color": "#2A1FA8",
+  "categories": ["entertainment", "games", "utilities"],
+  "shortcuts": [
+    { "name": "Flip a coin", "short_name": "Coin", "url": "./#coin" },
+    { "name": "Roll dice", "short_name": "Dice", "url": "./#dice" }
+  ],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

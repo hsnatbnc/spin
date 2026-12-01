@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spin: wheel, coin and dice</title>
+  <meta name="description" content="Can't decide? Spin the wheel, flip a coin, or roll the dice. Free, works offline, no accounts.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#E9ECFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#100C36" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Spin">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta property="og:title" content="Spin">
+  <meta property="og:description" content="Can't decide? Spin the wheel, flip a coin, or roll the dice.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./icons/icon-512.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1 class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="var(--rim)"/>
+          <path d="M16 16 L16 3 A13 13 0 0 1 27.26 9.5Z" fill="#FF4D3D"/>
+          <path d="M16 16 L27.26 9.5 A13 13 0 0 1 27.26 22.5Z" fill="#FFB020"/>
+          <path d="M16 16 L27.26 22.5 A13 13 0 0 1 16 29Z" fill="#19B394"/>
+          <path d="M16 16 L16 29 A13 13 0 0 1 4.74 22.5Z" fill="#3D6BFF"/>
+          <path d="M16 16 L4.74 22.5 A13 13 0 0 1 4.74 9.5Z" fill="#E8458B"/>
+          <path d="M16 16 L4.74 9.5 A13 13 0 0 1 16 3Z" fill="#7CC943"/>
+          <circle cx="16" cy="16" r="4" fill="#FFC23D" stroke="var(--rim)" stroke-width="1.5"/>
+        </svg>
+        Spin
+      </h1>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound effects">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-on"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-off"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- WHEEL -->
+      <section id="panel-wheel" class="panel" role="tabpanel" aria-labelledby="tab-wheel">
+        <div class="chips" id="listChips" role="group" aria-label="Saved lists"></div>
+
+        <div class="stage">
+          <div class="wheel-box" id="wheelBox">
+            <canvas id="wheel" tabindex="0" role="img" aria-label="Wheel"></canvas>
+            <svg class="pointer" id="pointer" viewBox="0 0 40 56" aria-hidden="true">
+              <path d="M20 2C31 2 38 10 38 20C38 31 25 43 20 54C15 43 2 31 2 20C2 10 9 2 20 2Z" fill="#FFC23D" stroke="#1A1450" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="20" cy="19" r="6" fill="#1A1450"/>
+              <circle cx="18" cy="17" r="2" fill="#fff" opacity=".7"/>
+            </svg>
+            <button class="hub" id="spinBtn" type="button">Spin</button>
+          </div>
+          <p class="hint" id="wheelHint">Tap Spin or flick the wheel</p>
+        </div>
+
+        <fieldset class="card editor" id="editor">
+          <legend class="sr-only">Edit this list</legend>
+          <div class="editor-head">
+            <input id="listName" class="list-name" type="text" maxlength="30" aria-label="List name" autocomplete="off" spellcheck="false">
+            <button class="icon-btn small" id="delList" type="button" aria-label="Delete this list">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="items" id="items"></ul>
+          <form class="add" id="addForm" autocomplete="off">
+            <input id="addInput" type="text" maxlength="40" placeholder="Add an option" aria-label="New option">
+            <button class="btn" id="addBtn" type="submit">Add</button>
+          </form>
+          <p class="count" id="count"></p>
+          <div class="editor-foot">
+            <label class="switch">
+              <input type="checkbox" id="elim">
+              <span class="track" aria-hidden="true"></span>
+              <span>Remove winner after each spin</span>
+            </label>
+            <button class="btn ghost small" id="restore" type="button" hidden>Bring everyone back</button>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- COIN -->
+      <section id="panel-coin" class="panel" role="tabpanel" aria-labelledby="tab-coin" hidden>
+        <div class="coin-stage">
+          <div class="coin-toss" id="coinToss">
+            <div class="coin" id="coin">
+              <div class="face heads">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l6.9 14.6 16 2-11.7 11 3 15.8L32 43.7l-14.2 7.7 3-15.8-11.7-11 16-2z" fill="currentColor"/></svg>
+                <span>Heads</span>
+              </div>
+              <div class="face tails">
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 10a22 22 0 1 0 14 38A24 24 0 0 1 40 10z" fill="currentColor"/></svg>
+                <span>Tails</span>
+              </div>
+            </div>
+          </div>
+          <div class="coin-shadow" id="coinShadow" aria-hidden="true"></div>
+        </div>
+        <p class="result" id="coinResult" aria-live="polite">Call it, then flip.</p>
+        <button class="btn primary big" id="flipBtn" type="button">Flip coin</button>
+
+        <div class="card tally">
+          <div class="tally-row">
+            <div class="tally-cell">
+              <span class="tally-num" id="headsN">0</span>
+              <span class="tally-label">Heads <span id="headsP"></span></span>
+            </div>
+            <div class="tally-bar" aria-hidden="true"><span id="tallyBar"></span></div>
+            <div class="tally-cell right">
+              <span class="tally-num" id="tailsN">0</span>
+              <span class="tally-label">Tails <span id="tailsP"></span></span>
+            </div>
+          </div>
+          <ol class="recent" id="recent" aria-label="Recent flips, oldest first"></ol>
+          <div class="tally-foot">
+            <span id="flipsN">No flips yet</span>
+            <button class="btn ghost small" id="resetCoin" type="button">Reset tally</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DICE -->
+      <section id="panel-dice" class="panel" role="tabpanel" aria-labelledby="tab-dice" hidden>
+        <div class="card dice-controls">
+          <div class="control">
+            <span class="control-label" id="countLabel">How many dice</span>
+            <div class="seg" id="countSeg" role="radiogroup" aria-labelledby="countLabel"></div>
+          </div>
+          <div class="control">
+            <span class="control-label" id="typeLabel">Die type</span>
+            <div class="seg" id="typeSeg" role="radiogroup" aria-labelledby="typeLabel"></div>
+          </div>
+        </div>
+
+        <div class="tray" id="tray" aria-hidden="true"></div>
+        <p class="total" id="total" aria-live="polite"><span class="total-label">Ready to roll</span></p>
+        <button class="btn primary big" id="rollBtn" type="button">Roll</button>
+
+        <div class="card history">
+          <div class="history-head">
+            <h2>Last 10 rolls</h2>
+            <button class="btn ghost small" id="clearHist" type="button">Clear</button>
+          </div>
+          <ol class="hist" id="hist"></ol>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabs" role="tablist" aria-label="Mode">
+      <button class="tab" role="tab" id="tab-wheel" aria-controls="panel-wheel" aria-selected="true" data-tab="wheel" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+        <span>Wheel</span>
+      </button>
+      <button class="tab" role="tab" id="tab-coin" aria-controls="panel-coin" aria-selected="false" data-tab="coin" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="5.5" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></svg>
+        <span>Coin</span>
+      </button>
+      <button class="tab" role="tab" id="tab-dice" aria-controls="panel-dice" aria-selected="false" data-tab="dice" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/></svg>
+        <span>Dice</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="winText" aria-describedby="winNote">
+      <p class="win-kicker">The wheel has spoken</p>
+      <p class="win-text" id="winText"></p>
+      <p class="win-note" id="winNote"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="doneBtn" type="button">Done</button>
+        <button class="btn primary" id="againBtn" type="button">Spin again</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="sr-only" id="live" aria-live="assertive"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
